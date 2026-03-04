@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dr. Kurbe Center — Dental &amp; Aesthetic</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Montserrat:wght@200;300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --cream: #F7F3EE;
+    --dark: #0D0D0D;
+    --dark-2: #141210;
+    --dark-3: #1A1714;
+    --text-muted: #6B6258;
+    --border: rgba(201,169,110,0.18);
+    --promo-height: 40px;
+    --promo-safe-top: env(safe-area-inset-top, 0px);
+    --promo-total: calc(var(--promo-height) + var(--promo-safe-top));
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family:'Montserrat',sans-serif; background:var(--dark); color:var(--cream); overflow-x:hidden; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:var(--promo-total); left:0; right:0; z-index:100;
+    padding:20px 60px;
+    display:flex; align-items:center; justify-content:space-between;
+    transition: background 0.4s, border-color 0.4s;
+    border-bottom: 1px solid transparent;
+    animation: fadeDown 1s ease both;
+  }
+  nav.scrolled { background:rgba(13,13,13,0.97); border-color:var(--border); }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+  .nav-logo img { height:44px; filter: brightness(0) invert(1); }
+
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a {
+    color:rgba(247,243,238,0.65); text-decoration:none;
+    font-size:10px; letter-spacing:2.5px; text-transform:uppercase; font-weight:400;
+    transition:color 0.3s; position:relative;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:-4px; left:0;
+    width:0; height:1px; background:var(--gold); transition:width 0.4s;
+  }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-links a:hover::after { width:100%; }
+
+  .nav-cta {
+    font-size:10px; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--dark); background:var(--gold);
+    padding:12px 26px; text-decoration:none; font-weight:500;
+    transition:all 0.3s; display:inline-block;
+  }
+  .nav-cta:hover { background:var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    height:100vh; position:relative; overflow:hidden;
+    display:flex; align-items:center;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background: var(--dark);
+  }
+  .hero-bg img {
+    width:100%; height:100%; object-fit:cover;
+    opacity:0.45; filter:contrast(1.05);
+  }
+  .hero-bg::after {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(100deg, rgba(13,13,13,0.97) 0%, rgba(13,13,13,0.75) 45%, rgba(13,13,13,0.25) 100%);
+  }
+
+  .hero-content {
+    position:relative; z-index:2;
+    padding: 0 60px; max-width:700px;
+  }
+  .hero-tag {
+    font-size:9px; letter-spacing:5px; text-transform:uppercase;
+    color:var(--gold); display:flex; align-items:center; gap:16px;
+    margin-bottom:32px;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+  .hero-tag::before { content:''; width:36px; height:1px; background:var(--gold); }
+
+  .hero-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(52px,5.5vw,84px);
+    font-weight:300; line-height:1.08; margin-bottom:28px;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+  .hero-title em { font-style:italic; color:var(--gold); display:block; }
+
+  .hero-desc {
+    font-size:12px; line-height:2; letter-spacing:0.5px;
+    color:rgba(247,243,238,0.55); font-weight:300;
+    max-width:440px; margin-bottom:52px;
+    animation: fadeUp 1s ease 0.7s both;
+  }
+
+  .hero-btns {
+    display:flex; align-items:center; gap:32px;
+    animation: fadeUp 1s ease 0.9s both;
+  }
+  .btn-gold {
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--dark); background:var(--gold);
+    padding:16px 36px; text-decoration:none; font-weight:500;
+    transition:all 0.3s; display:inline-block; border:none; cursor:pointer;
+  }
+  .btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); }
+  .btn-outline {
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold); text-decoration:none; font-weight:400;
+    border-bottom:1px solid rgba(201,169,110,0.35);
+    padding-bottom:4px; transition:border-color 0.3s;
+  }
+  .btn-outline:hover { border-color:var(--gold); }
+
+  .hero-stats {
+    position:absolute; bottom:50px; right:60px; z-index:2;
+    display:flex; gap:52px;
+    animation: fadeUp 1s ease 1s both;
+  }
+  .stat { text-align:center; }
+  .stat-num {
+    font-family:'Cormorant Garamond',serif;
+    font-size:42px; font-weight:300; color:var(--gold);
+    display:block; line-height:1;
+  }
+  .stat-lbl {
+    font-size:8px; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--text-muted); display:block; margin-top:6px;
+  }
+  .hero-scroll {
+    position:absolute; bottom:50px; left:60px; z-index:2;
+    font-size:9px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--text-muted); display:flex; align-items:center; gap:18px;
+    animation: fadeUp 1s ease 1.1s both;
+  }
+  .hero-scroll::before {
+    content:''; width:1px; height:52px; background:linear-gradient(to bottom, var(--gold), transparent);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow:hidden; padding:16px 0;
+    background:var(--dark-2);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+  }
+  .marquee-track { display:flex; width:max-content; animation:marquee 24s linear infinite; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .marquee-item {
+    font-size:9px; letter-spacing:4.5px; text-transform:uppercase;
+    color:var(--gold); padding:0 44px; white-space:nowrap; font-weight:300;
+    display:flex; align-items:center; gap:44px;
+  }
+  .marquee-item::after { content:'◆'; font-size:5px; }
+
+  /* SECTION COMMONS */
+  .section-tag {
+    font-size:9px; letter-spacing:5px; text-transform:uppercase;
+    color:var(--gold); display:flex; align-items:center; gap:16px;
+    margin-bottom:20px; font-weight:400;
+  }
+  .section-tag::before { content:''; width:30px; height:1px; background:var(--gold); }
+  .section-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(38px,3.5vw,56px); font-weight:300; line-height:1.12;
+  }
+  .section-title em { font-style:italic; color:var(--gold); }
+
+  /* DEPARTMENTS */
+  .departments { padding:120px 60px; }
+  .dept-header {
+    display:flex; align-items:flex-end; justify-content:space-between;
+    margin-bottom:72px;
+  }
+  .dept-link {
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold); text-decoration:none;
+    border-bottom:1px solid var(--border); padding-bottom:6px;
+    transition:border-color 0.3s;
+  }
+  .dept-link:hover { border-color:var(--gold); }
+
+  .dept-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+
+  .dept-card {
+    position:relative; overflow:hidden; aspect-ratio:3/4;
+    cursor:pointer; display:block; text-decoration:none;
+  }
+  .dept-card img {
+    width:100%; height:100%; object-fit:cover;
+    transition:transform 0.7s ease, filter 0.5s;
+    filter:brightness(0.6) contrast(1.05);
+  }
+  .dept-card:hover img { transform:scale(1.06); filter:brightness(0.45); }
+  .dept-card-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(13,13,13,0.95) 0%, rgba(13,13,13,0.2) 60%, transparent 100%);
+  }
+  .dept-card-body {
+    position:absolute; bottom:0; left:0; right:0; padding:40px 36px;
+  }
+  .dept-card-num {
+    font-family:'Cormorant Garamond',serif;
+    font-size:52px; font-weight:300;
+    color:rgba(201,169,110,0.2); line-height:1;
+    margin-bottom:16px; display:block;
+    transition:color 0.4s;
+  }
+  .dept-card:hover .dept-card-num { color:rgba(201,169,110,0.5); }
+  .dept-card-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size:30px; font-weight:400; margin-bottom:10px;
+    color:var(--cream);
+  }
+  .dept-card-sub {
+    font-size:9px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold); font-weight:300;
+  }
+  .dept-card-desc {
+    font-size:11px; line-height:1.8; color:rgba(247,243,238,0.55);
+    font-weight:300; margin-top:14px;
+    max-height:0; overflow:hidden; transition:max-height 0.5s ease;
+  }
+  .dept-card:hover .dept-card-desc { max-height:120px; }
+  .dept-card-arrow {
+    display:block; width:28px; height:1px; background:var(--gold);
+    margin-top:20px; position:relative; transition:width 0.4s;
+  }
+  .dept-card-arrow::after {
+    content:''; position:absolute; right:0; top:-3px;
+    border-top:3px solid transparent; border-bottom:3px solid transparent;
+    border-left:5px solid var(--gold);
+  }
+  .dept-card:hover .dept-card-arrow { width:48px; }
+
+  /* ABOUT */
+  .about { padding:120px 60px; background:var(--dark-2); }
+  .about-inner {
+    display:grid; grid-template-columns:380px 1fr; gap:80px; align-items:center;
+  }
+  .about-left { position:relative; }
+  .about-img-wrap {
+    position:relative;
+    padding:20px;
+  }
+  .about-img-wrap::before {
+    content:''; position:absolute; top:0; left:0;
+    width:55%; height:55%;
+    border-top:1px solid var(--gold); border-left:1px solid var(--gold);
+  }
+  .about-img-wrap::after {
+    content:''; position:absolute; bottom:0; right:0;
+    width:55%; height:55%;
+    border-bottom:1px solid var(--gold); border-right:1px solid var(--gold);
+  }
+  .about-img {
+    width:100%; aspect-ratio:3/4; object-fit:contain;
+    object-position:center center;
+    display:block;
+    background:var(--dark-3);
+  }
+  .about-badge {
+    position:absolute; bottom:-20px; right:0;
+    background:var(--gold); padding:28px 24px;
+    text-align:center; min-width:120px;
+  }
+  .about-badge-n {
+    font-family:'Cormorant Garamond',serif;
+    font-size:40px; font-weight:300; color:var(--dark);
+    display:block; line-height:1;
+  }
+  .about-badge-t {
+    font-size:7px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--dark); display:block; margin-top:6px; font-weight:500;
+  }
+  .about-right {}
+  .about-quote {
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px; font-style:italic; font-weight:300;
+    line-height:1.65; color:rgba(247,243,238,0.65);
+    border-left:2px solid var(--gold); padding-left:24px;
+    margin:28px 0 40px;
+  }
+  .about-text {
+    font-size:13px; line-height:2; letter-spacing:0.3px;
+    color:rgba(247,243,238,0.6); font-weight:300; margin-bottom:20px;
+  }
+  .about-pills {
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:40px;
+  }
+  .pill {
+    font-size:9px; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--gold); border:1px solid var(--border);
+    padding:8px 18px; font-weight:400;
+    transition:background 0.3s, border-color 0.3s;
+  }
+  .pill:hover { background:rgba(201,169,110,0.08); border-color:var(--gold); }
+
+  /* SERVICES TABS */
+  .services-section { padding:120px 60px; }
+  .tabs-nav {
+    display:flex; gap:0; margin-bottom:60px;
+    border-bottom:1px solid var(--border);
+  }
+  .tab-btn {
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--text-muted); background:none; border:none;
+    padding:16px 32px 18px; cursor:pointer; font-family:'Montserrat',sans-serif;
+    font-weight:400; position:relative; transition:color 0.3s;
+  }
+  .tab-btn::after {
+    content:''; position:absolute; bottom:-1px; left:0; right:0;
+    height:2px; background:var(--gold); transform:scaleX(0);
+    transition:transform 0.3s;
+  }
+  .tab-btn.active { color:var(--gold); }
+  .tab-btn.active::after { transform:scaleX(1); }
+  .tab-btn:hover { color:var(--cream); }
+
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; }
+
+  .services-grid {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+  }
+  .service-item {
+    background:var(--dark-2); padding:36px 28px;
+    position:relative; overflow:hidden;
+    transition:background 0.4s;
+    border-bottom:2px solid transparent;
+    transition:all 0.4s;
+  }
+  .service-item:hover { background:var(--dark-3); border-color:var(--gold); }
+  .service-item-num {
+    font-family:'Cormorant Garamond',serif;
+    font-size:44px; font-weight:300;
+    color:rgba(201,169,110,0.1); line-height:1;
+    margin-bottom:20px; transition:color 0.4s;
+  }
+  .service-item:hover .service-item-num { color:rgba(201,169,110,0.22); }
+  .service-item-name {
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px; font-weight:400; margin-bottom:10px; line-height:1.3;
+  }
+  .service-item-desc {
+    font-size:10px; line-height:1.85; letter-spacing:0.3px;
+    color:rgba(247,243,238,0.42); font-weight:300;
+  }
+
+  /* TEAM */
+  .team-section { padding:120px 60px; background:var(--dark-2); }
+  .team-hdr {
+    display:flex; align-items:flex-end; justify-content:space-between;
+    margin-bottom:72px;
+  }
+  .team-grid {
+    display:grid; grid-template-columns:repeat(5,1fr); gap:3px;
+  }
+  .team-card { position:relative; overflow:hidden; }
+  .team-photo {
+    width:100%; aspect-ratio:2/3; overflow:hidden;
+    position:relative; background:var(--dark-3);
+  }
+  .team-photo img {
+    width:100%; height:100%; object-fit:cover;
+    object-position:center top;
+    transition:transform 0.6s ease, filter 0.4s;
+    filter:brightness(0.85) grayscale(0.15);
+  }
+  .team-card:hover .team-photo img { transform:scale(1.05); filter:brightness(0.7) grayscale(0); }
+  .team-photo-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(13,13,13,0.9) 0%, transparent 60%);
+  }
+  .team-info { padding:14px 12px; background:var(--dark-2); }
+  .team-name {
+    font-family:'Cormorant Garamond',serif;
+    font-size:16px; font-weight:400; margin-bottom:4px; line-height:1.2;
+  }
+  .team-role {
+    font-size:7.5px; letter-spacing:1.8px; text-transform:uppercase;
+    color:var(--gold); font-weight:300; line-height:1.5;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { padding:120px 60px; position:relative; overflow:hidden; }
+  .testimonials::before {
+    content:'"';
+    position:absolute; top:40px; left:30px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:360px; font-weight:300;
+    color:rgba(201,169,110,0.04); line-height:1; pointer-events:none;
+  }
+  .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; margin-top:72px; }
+  .testi-card {
+    background:var(--dark-2); padding:48px 40px;
+    border-bottom:2px solid transparent; transition:border-color 0.4s;
+  }
+  .testi-card:hover { border-color:var(--gold); }
+  .testi-stars { color:var(--gold); letter-spacing:4px; font-size:11px; margin-bottom:24px; }
+  .testi-text {
+    font-family:'Cormorant Garamond',serif;
+    font-size:18px; font-style:italic; font-weight:300;
+    line-height:1.75; color:rgba(247,243,238,0.8); margin-bottom:32px;
+  }
+  .testi-author { display:flex; align-items:center; gap:16px; }
+  .testi-avatar {
+    width:40px; height:40px; background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cormorant Garamond',serif; font-size:18px;
+    color:var(--dark); flex-shrink:0;
+  }
+  .testi-name { font-size:12px; font-weight:500; letter-spacing:0.5px; margin-bottom:4px; }
+  .testi-sub { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); font-weight:300; }
+
+  /* CONTACT */
+  .contact-section {
+    padding:120px 60px;
+    display:grid; grid-template-columns:1fr 1fr; gap:100px;
+    position:relative;
+  }
+  .contact-section::before {
+    content:''; position:absolute; top:0; left:60px; right:60px; height:1px;
+    background:linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .contact-info .section-title { margin-bottom:36px; }
+  .contact-desc { font-size:13px; line-height:2; color:rgba(247,243,238,0.55); font-weight:300; margin-bottom:52px; }
+  .contact-items { display:flex; flex-direction:column; gap:0; }
+  .contact-item {
+    display:flex; align-items:flex-start; gap:20px;
+    padding:24px 0; border-bottom:1px solid var(--border);
+  }
+  .ci-icon {
+    width:34px; height:34px; border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold); flex-shrink:0; margin-top:2px;
+  }
+  .ci-lbl { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin-bottom:5px; }
+  .ci-val { font-size:14px; font-weight:300; letter-spacing:0.3px; line-height:1.7; }
+
+  .contact-form {}
+  .form-tag { font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:36px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+  .form-group { margin-bottom:14px; }
+  .form-label { display:block; font-size:8px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin-bottom:9px; }
+  .form-input, .form-select, .form-textarea {
+    width:100%; background:var(--dark-2); border:1px solid var(--border);
+    border-bottom-color:rgba(201,169,110,0.35); color:var(--cream);
+    font-family:'Montserrat',sans-serif; font-size:12px; font-weight:300;
+    padding:13px 15px; outline:none; transition:border-color 0.3s, background 0.3s;
+    -webkit-appearance:none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color:var(--gold); background:var(--dark-3);
+  }
+  .form-textarea { resize:vertical; min-height:110px; }
+  .form-select option { background:var(--dark-2); }
+  .form-submit {
+    width:100%; background:var(--gold); color:var(--dark); border:none;
+    padding:17px; font-family:'Montserrat',sans-serif;
+    font-size:10px; letter-spacing:4px; text-transform:uppercase;
+    font-weight:500; cursor:pointer; transition:all 0.3s; margin-top:6px;
+  }
+  .form-submit:hover { background:var(--gold-light); transform:translateY(-2px); }
+  .form-note { font-size:9px; letter-spacing:0.5px; color:var(--text-muted); margin-top:14px; line-height:1.8; font-weight:300; }
+
+  /* FOOTER */
+  footer {
+    background:#060605;
+    border-top:1px solid var(--border);
+    padding:72px 60px 36px;
+  }
+  .footer-top {
+    display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:52px; padding-bottom:52px;
+    border-bottom:1px solid var(--border); margin-bottom:36px;
+  }
+  .footer-logo img { height:38px; filter:brightness(0) invert(1); margin-bottom:18px; display:block; }
+  .footer-desc { font-size:11px; line-height:1.85; color:var(--text-muted); font-weight:300; }
+  .footer-col-h { font-size:8px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:22px; font-weight:400; }
+  .footer-list { list-style:none; }
+  .footer-list li { margin-bottom:10px; }
+  .footer-list a { font-size:11px; color:var(--text-muted); text-decoration:none; font-weight:300; transition:color 0.3s; }
+  .footer-list a:hover { color:var(--gold); }
+  .footer-bot { display:flex; justify-content:space-between; align-items:center; }
+  .footer-copy { font-size:9px; letter-spacing:2px; color:var(--text-muted); text-transform:uppercase; }
+  .footer-crafted { display:flex; align-items:center; gap:8px; }
+  .footer-crafted a { display:flex; align-items:center; gap:8px; text-decoration:none; }
+  .footer-crafted span { font-size:8px; letter-spacing:1px; color:var(--text-muted); text-transform:uppercase; }
+  .footer-crafted img { height:20px; }
+  .footer-socials { display:flex; gap:14px; }
+  .soc {
+    width:34px; height:34px; border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none; color:var(--text-muted);
+    font-size:10px; letter-spacing:0.5px; font-weight:400;
+    transition:all 0.3s;
+  }
+  .soc:hover { border-color:var(--gold); color:var(--gold); }
+
+  /* REVEAL */
+  .reveal { opacity:0; transform:translateY(36px); transition:opacity 0.75s ease, transform 0.75s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal.d1 { transition-delay:0.1s; }
+  .reveal.d2 { transition-delay:0.2s; }
+  .reveal.d3 { transition-delay:0.3s; }
+  .reveal.d4 { transition-delay:0.4s; }
+
+  @media (max-width:900px) {
+    /* ── NAV ── */
+    nav { padding:16px 20px; }
+    .nav-links { display:none; }
+    .nav-links.open {
+      display:flex; flex-direction:column;
+      position:fixed; top:0; left:0; right:0; bottom:0;
+      background:rgba(9,8,7,0.98); z-index:99;
+      align-items:center; justify-content:center; gap:36px;
+    }
+    .nav-links.open a { font-size:14px; letter-spacing:4px; }
+    .nav-cta { font-size:9px; padding:10px 18px; letter-spacing:2px; }
+
+    /* ── HERO ── */
+    .hero { align-items:flex-end; padding-bottom:110px; min-height:100svh; }
+    .hero-bg::after { background:linear-gradient(180deg,rgba(13,13,13,0.55) 0%,rgba(13,13,13,0.94) 100%); }
+    .hero-content { padding:0 20px; max-width:100%; }
+    .hero-title { font-size:clamp(36px,9vw,58px); margin-bottom:16px; }
+    .hero-desc { font-size:11px; margin-bottom:32px; max-width:100%; }
+    .hero-btns { flex-direction:column; align-items:flex-start; gap:16px; }
+    .btn-gold { padding:14px 28px; font-size:9px; }
+    .hero-stats {
+      position:absolute; bottom:0; left:0; right:0;
+      display:flex; gap:0; justify-content:space-around;
+      padding:16px 20px; background:rgba(13,13,13,0.88);
+      border-top:1px solid var(--border);
+    }
+    .stat-num { font-size:30px; }
+    .stat-lbl { font-size:7px; letter-spacing:1.5px; }
+    .hero-scroll { display:none; }
+
+    /* ── GENERAL SECTIONS ── */
+    .departments, .services-section, .about, .team-section,
+    .testimonials, .contact-section, .management-section { padding:56px 20px; }
+    .section-title { font-size:clamp(32px,7vw,48px); }
+
+    /* ── DEPARTMENTS: 2-col grid ── */
+    .dept-header { flex-direction:column; align-items:flex-start; gap:16px; margin-bottom:32px; }
+    .dept-grid { grid-template-columns:1fr 1fr; gap:4px; }
+    .dept-card { aspect-ratio:3/4; }
+    .dept-card-body { padding:20px 16px; }
+    .dept-card-num { font-size:32px; margin-bottom:8px; }
+    .dept-card-title { font-size:20px; }
+    .dept-card-desc { max-height:none; }
+    .dept-card-arrow { margin-top:12px; }
+
+    /* ── ABOUT ── */
+    .about-inner { grid-template-columns:1fr; gap:36px; }
+    .about-img-wrap { max-width:520px; width:100%; margin:0 auto; }
+    .about-img { aspect-ratio:4/3; }
+    .about-badge { bottom:-14px; right:8px; padding:18px 16px; min-width:90px; }
+    .about-badge-n { font-size:28px; }
+
+    /* ── SERVICES ── */
+    .tabs-nav { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .tabs-nav::-webkit-scrollbar { display:none; }
+    .tab-btn { padding:14px 20px 16px; font-size:9px; white-space:nowrap; flex-shrink:0; }
+    .services-grid { grid-template-columns:1fr 1fr; gap:4px; }
+    .service-item { padding:28px 20px; }
+    .service-item-num { font-size:34px; margin-bottom:12px; }
+
+    /* ── MANAGEMENT: compact horizontal cards ── */
+    .mgmt-grid { grid-template-columns:1fr; gap:4px; }
+    .mgmt-card,
+    .mgmt-card.full-width { grid-template-columns:140px 1fr; min-height:0; }
+    .mgmt-photo,
+    .mgmt-card.full-width .mgmt-photo { aspect-ratio:unset; height:100%; min-height:140px; }
+    .mgmt-photo img { object-position:center top; }
+    .mgmt-photo-overlay { background:linear-gradient(to right, transparent 40%, var(--dark-2) 100%); }
+    .mgmt-body,
+    .mgmt-card.full-width .mgmt-body { padding:20px 18px; justify-content:flex-start; gap:0; }
+    .mgmt-role { font-size:8px; letter-spacing:3px; margin-bottom:8px; }
+    .mgmt-name { font-size:22px; margin-bottom:14px; }
+    .mgmt-divider { margin-bottom:14px; }
+    .mgmt-text { font-size:11px; line-height:1.75; }
+    .mgmt-text + .mgmt-text { display:none; } /* hide second paragraph to save space */
+
+    /* ── TEAM: horizontal scroll carousel ── */
+    .team-hdr { flex-direction:column; align-items:flex-start; gap:16px; margin-bottom:32px; }
+    .team-grid {
+      display:flex; gap:8px;
+      overflow-x:auto; -webkit-overflow-scrolling:touch;
+      scroll-snap-type:x mandatory;
+      padding-bottom:12px; margin:0 -20px; padding-left:20px; padding-right:20px;
+    }
+    .team-grid::-webkit-scrollbar { display:none; }
+    .team-card {
+      flex:0 0 140px; scroll-snap-align:start;
+    }
+    .team-photo { aspect-ratio:2/3; }
+    .team-info { padding:10px 8px; }
+    .team-name { font-size:13px; }
+    .team-role { font-size:6.5px; }
+
+    /* ── TESTIMONIALS: horizontal scroll ── */
+    .testi-grid {
+      display:flex; gap:8px; margin-top:36px;
+      overflow-x:auto; -webkit-overflow-scrolling:touch;
+      scroll-snap-type:x mandatory;
+      margin-left:-20px; margin-right:-20px;
+      padding-left:20px; padding-right:20px; padding-bottom:12px;
+    }
+    .testi-grid::-webkit-scrollbar { display:none; }
+    .testi-card {
+      flex:0 0 calc(100vw - 40px); max-width:calc(100vw - 40px); scroll-snap-align:center; border:1px solid var(--border);
+      padding:32px 24px;
+    }
+    .testi-text { font-size:17px; }
+
+    /* ── CONTACT ── */
+    .contact-section { grid-template-columns:1fr; gap:44px; }
+    .form-row { grid-template-columns:1fr; gap:0; }
+
+    /* ── FOOTER ── */
+    footer { padding:48px 20px 28px; }
+    .footer-top { grid-template-columns:1fr 1fr; gap:28px; }
+    .footer-top > div:first-child { grid-column:1/-1; }
+    .footer-bot { flex-direction:column; gap:16px; align-items:flex-start; }
+  .footer-crafted { margin-top:8px; }
+  }
+
+  @media (max-width:480px) {
+    /* ── NAV ── */
+    .nav-cta { display:none; }
+    .nav-logo img { height:34px; }
+
+    /* ── HERO ── */
+    .hero-title { font-size:clamp(32px,10vw,48px); }
+    .hero-tag { font-size:8px; letter-spacing:3px; margin-bottom:20px; }
+    .hero-stats { gap:0; }
+    .stat-num { font-size:26px; }
+
+    /* ── SECTIONS ── */
+    .departments, .services-section, .about, .team-section,
+    .testimonials, .contact-section, .management-section { padding:48px 16px; }
+    .section-title { font-size:clamp(28px,8vw,40px); }
+
+    /* ── DEPARTMENTS: single col on very small ── */
+    .dept-grid { grid-template-columns:1fr; }
+    .dept-card { aspect-ratio:16/9; }
+    .dept-card-body { padding:16px; }
+
+    /* ── SERVICES: single col ── */
+    .services-grid { grid-template-columns:1fr; }
+    .service-item { padding:22px 18px; }
+
+    /* ── MANAGEMENT ── */
+    .mgmt-card,
+    .mgmt-card.full-width { grid-template-columns:90px 1fr; }
+    .mgmt-photo, .mgmt-card.full-width .mgmt-photo { min-height:120px; }
+    .mgmt-name { font-size:18px; margin-bottom:10px; }
+    .mgmt-body, .mgmt-card.full-width .mgmt-body { padding:16px 14px; }
+    .mgmt-text { font-size:10px; }
+
+    /* ── TEAM carousel ── */
+    .team-grid { margin:0 -16px; padding-left:16px; padding-right:16px; }
+    .team-card { flex:0 0 120px; }
+
+    /* ── TESTIMONIALS carousel ── */
+    .testi-grid { margin-left:-16px; margin-right:-16px; padding-left:16px; padding-right:16px; }
+    .testi-card { flex:0 0 88vw; padding:24px 18px; }
+    .testi-text { font-size:15px; }
+
+    /* ── FOOTER ── */
+    footer { padding:40px 16px 24px; }
+    .footer-top { grid-template-columns:1fr; gap:24px; }
+    .footer-copy { font-size:8px; }
+  }
+
+  /* ── PROMO BAR ── */
+  .promo-bar {
+    position:fixed; top:0; left:0; width:100%; z-index:9999;
+    background:#FDE047; color:#422006;
+    height:var(--promo-height); padding-top:var(--promo-safe-top);
+    box-sizing:content-box; font-size:12.5px; font-weight:500;
+    font-family:'Montserrat',sans-serif;
+  }
+  .promo-container { height:100%; max-width:1240px; margin:0 auto; padding:0 20px; display:flex; align-items:center; }
+  .promo-desktop { display:flex; width:100%; align-items:center; justify-content:space-between; gap:15px; }
+  .promo-text { white-space:nowrap; font-size:12px; letter-spacing:0.3px; }
+  .promo-text a { color:#854d0e; font-weight:600; transition:color 0.2s; text-decoration:none; }
+  .promo-text a:hover { color:#a16207; }
+  .promo-btn {
+    background:#ca8a04; color:white; padding:5px 16px; text-decoration:none;
+    border-radius:20px; font-size:11.5px; font-weight:600;
+    letter-spacing:0.5px; transition:all 0.3s; white-space:nowrap; flex-shrink:0;
+  }
+  .promo-btn:hover { background:#a16207; transform:scale(1.05); }
+  .promo-mobile { display:none; width:100%; align-items:center; justify-content:space-between; gap:10px; font-size:11px; }
+  .promo-mobile .truncate { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .promo-mobile .no-wrap { white-space:nowrap; flex-shrink:0; }
+  .promo-mobile a { color:#854d0e; font-weight:600; flex-shrink:0; text-decoration:none; }
+  @media (max-width:768px) { .promo-desktop { display:none; } .promo-mobile { display:flex; } }
+
+  /* ── MANAGEMENT SECTION ── */
+  .management-section { padding:120px 60px; background:var(--dark); }
+  .mgmt-header { margin-bottom:80px; }
+  .mgmt-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:3px; }
+  .mgmt-card {
+    display:grid; grid-template-columns:280px 1fr;
+    background:var(--dark-2); overflow:hidden;
+    transition:background 0.4s;
+  }
+  .mgmt-card:hover { background:var(--dark-3); }
+  .mgmt-photo {
+    position:relative; overflow:hidden;
+    aspect-ratio:3/4;
+  }
+  .mgmt-photo img {
+    width:100%; height:100%; object-fit:cover; object-position:center top;
+    filter:brightness(0.88) grayscale(0.1);
+    transition:transform 0.6s ease, filter 0.4s;
+  }
+  .mgmt-card:hover .mgmt-photo img { transform:scale(1.04); filter:brightness(0.75) grayscale(0); }
+  .mgmt-photo-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to right, transparent 60%, var(--dark-2) 100%);
+  }
+  .mgmt-body { padding:48px 44px; display:flex; flex-direction:column; justify-content:center; }
+  .mgmt-role {
+    font-size:9px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:14px; font-weight:400;
+  }
+  .mgmt-name {
+    font-family:'Cormorant Garamond',serif;
+    font-size:34px; font-weight:300; line-height:1.1;
+    margin-bottom:24px; letter-spacing:1px;
+  }
+  .mgmt-divider { width:36px; height:1px; background:var(--gold); margin-bottom:24px; }
+  .mgmt-text {
+    font-size:12px; line-height:1.95; letter-spacing:0.3px;
+    color:rgba(247,243,238,0.52); font-weight:300;
+  }
+  /* Wide card spanning full width for founder */
+  .mgmt-card.full-width { grid-column:1/-1; grid-template-columns:320px 1fr; }
+  @media (max-width:1100px) {
+    .mgmt-grid { grid-template-columns:1fr; }
+    .mgmt-card { grid-template-columns:220px 1fr; }
+    .mgmt-card.full-width { grid-template-columns:220px 1fr; }
+  }
+  @media (max-width:700px) {
+    .mgmt-card, .mgmt-card.full-width { grid-template-columns:1fr; }
+    .mgmt-photo { aspect-ratio:4/3; }
+    .mgmt-photo-overlay { background:linear-gradient(to top, var(--dark-2) 0%, transparent 50%); }
+    .mgmt-body { padding:32px 24px; }
+  }
+
+  /* ── GRAIN TEXTURE OVERLAY ── */
+  body::after {
+    content:'';
+    position:fixed; inset:0; z-index:9999;
+    pointer-events:none;
+    opacity:0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* ── HERO GRADIENT FALLBACK ── */
+  .hamburger {
+    display:none;
+    flex-direction:column;
+    gap:6px;
+    cursor:pointer;
+    padding:10px;
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    border:1px solid rgba(201,169,110,0.35);
+    background:rgba(9,8,7,0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index:101;
+    position:relative;
+    align-items:center;
+    justify-content:center;
+  }
+  .hamburger span {
+    display:block; width:24px; height:1px; background:var(--cream);
+    transition:all 0.35s ease; transform-origin:center;
+  }
+  .hamburger.open span:nth-child(1) { transform:translateY(6px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform:translateY(-6px) rotate(-45deg); }
+  @media (max-width:900px) { .hamburger { display:flex; } }
+
+  /* ── HERO GRADIENT FALLBACK ── */
+  .hero-bg {
+    background: radial-gradient(ellipse at 70% 40%, rgba(40,28,12,0.9) 0%, var(--dark) 65%),
+                linear-gradient(135deg, #0D0D0D 0%, #1a1108 50%, #0D0D0D 100%);
+  }
+
+  /* ── HAMBURGER ── */
+  .ornament {
+    display:flex; align-items:center; gap:20px;
+    justify-content:center; padding:12px 0;
+  }
+  .ornament::before, .ornament::after {
+    content:''; flex:1; max-width:120px; height:1px;
+    background:linear-gradient(to right, transparent, rgba(201,169,110,0.35));
+  }
+  .ornament::after { background:linear-gradient(to left, transparent, rgba(201,169,110,0.35)); }
+  .ornament-diamond {
+    width:6px; height:6px; background:var(--gold);
+    transform:rotate(45deg); flex-shrink:0;
+  }
+
+  /* ── BUTTON SHIMMER ── */
+  .btn-gold, .nav-cta, .form-submit {
+    position:relative; overflow:hidden;
+  }
+  .btn-gold::before, .nav-cta::before, .form-submit::before {
+    content:'';
+    position:absolute; top:0; left:-100%;
+    width:60%; height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transform:skewX(-20deg);
+    transition:left 0.6s ease;
+  }
+  .btn-gold:hover::before, .nav-cta:hover::before, .form-submit:hover::before { left:140%; }
+
+  /* ── DEPT CARD GAP ── */
+  .dept-grid { gap:6px; }
+  .services-grid { gap:4px; }
+
+  /* ── SERVICE ITEM GOLD LEFT ACCENT ── */
+  .service-item {
+    border-left: 2px solid transparent;
+    transition: background 0.4s, border-color 0.4s, border-left-color 0.4s;
+  }
+  .service-item:hover { border-left-color: var(--gold); border-bottom-color:transparent; }
+
+  /* ── TESTI CARD REFINEMENT ── */
+  .testi-card { transition:background 0.4s, border-color 0.4s, transform 0.4s; }
+  .testi-card:hover { transform:translateY(-4px); }
+
+  /* ── TEAM CARD: gold name on hover ── */
+  .team-card:hover .team-name { color:var(--gold); transition:color 0.4s; }
+  .team-name { transition:color 0.4s; }
+
+  /* ── BACK TO TOP ── */
+  .back-to-top {
+    position:fixed; bottom:36px; right:36px; z-index:200;
+    width:44px; height:44px; background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; opacity:0; transform:translateY(20px);
+    transition:opacity 0.4s, transform 0.4s, background 0.3s;
+    border:none;
+  }
+  .back-to-top.visible { opacity:1; transform:translateY(0); }
+  .back-to-top:hover { background:var(--gold-light); }
+  .back-to-top svg { stroke:var(--dark); }
+
+  /* ── FLOATING CTA ── */
+  .floating-cta {
+    position:fixed; bottom:36px; left:50%; transform:translateX(-50%) translateY(80px);
+    z-index:200; background:rgba(13,13,13,0.92);
+    border:1px solid var(--border); backdrop-filter:blur(12px);
+    display:flex; align-items:center; gap:20px;
+    padding:14px 24px 14px 20px;
+    opacity:0; transition:opacity 0.5s, transform 0.5s;
+    pointer-events:none;
+  }
+  .floating-cta.visible { opacity:1; transform:translateX(-50%) translateY(0); pointer-events:all; }
+  .floating-cta-dot { width:8px; height:8px; background:#4ade80; border-radius:50%; flex-shrink:0; animation:blink 2s ease infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .floating-cta-text { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:rgba(247,243,238,0.7); white-space:nowrap; }
+  .floating-cta a {
+    font-size:9px; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--dark); background:var(--gold);
+    padding:9px 18px; text-decoration:none; font-weight:500;
+    transition:background 0.3s; white-space:nowrap;
+  }
+  .floating-cta a:hover { background:var(--gold-light); }
+  @media (max-width:900px) { .floating-cta { display:none; } }
+
+  /* ── NAV LOGO TEXT FIX ── */
+  .nav-logo-text {
+    font-family:'Cormorant Garamond',serif; font-size:20px;
+    letter-spacing:4px; color:var(--gold); display:none;
+  }
+
+/* =========================
+   COMPACT LAYOUT PATCH v2 (mobile-first)
+   ========================= */
+
+/* 1) Reduce spațiul vertical general (mai ales pe mobil) */
+.departments, .services-section, .about, .team-section,
+.testimonials, .contact-section, .management-section {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+@media (max-width:900px){
+  .departments, .services-section, .about, .team-section,
+  .testimonials, .contact-section, .management-section{
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+.dept-header, .team-hdr, .mgmt-header { margin-bottom: 40px; }
+.testi-grid { margin-top: 40px; }
+
+/* 2) SERVICES – responsive corect + carduri mai “scurte” */
+.services-grid{
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width:700px){ .services-grid{ grid-template-columns: 1fr 1fr; } }
+@media (min-width:1000px){ .services-grid{ grid-template-columns: repeat(3,1fr); gap:6px; } }
+
+.service-item{ padding: 22px 18px; }
+.service-item-desc{
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  -webkit-line-clamp: 4; /* scurt pe mobil */
+}
+@media (min-width:900px){
+  .service-item{ padding: 26px 22px; }
+  .service-item-desc{ -webkit-line-clamp: 6; }
+}
+
+/* opțional: arată doar primele 6 pe desktop */
+@media (min-width:901px) {
+  .services-grid.is-collapsed .service-item:nth-child(n+7) { display:none; }
+}
+
+/* 3) TEAM – pe mobil să arate premium (1 card mare, scroll) */
+@media (max-width:900px){
+  .team-grid{ gap:12px; }
+  .team-card{ flex:0 0 78vw; max-width:340px; border:1px solid var(--border); }
+  .team-photo{ aspect-ratio:4/5; }
+  .team-info{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:14px 14px 12px;
+    background:linear-gradient(to top, rgba(9,8,7,0.92), rgba(9,8,7,0.25), rgba(9,8,7,0));
+  }
+  .team-name{ font-size:15px; }
+  .team-role{ font-size:8px; letter-spacing:3.2px; color:rgba(201,169,110,0.95); }
+}
+
+/* 4) MANAGEMENT – pe mobil: imagine sus + text jos (nu 2 coloane) */
+.mgmt-grid { gap: 8px; }
+.mgmt-card, .mgmt-card.full-width { border: 1px solid var(--border); }
+
+.mgmt-photo{ background:var(--dark-3); }
+.mgmt-body{ padding: 26px 24px; }
+
+.mgmt-role{ margin-bottom: 10px; letter-spacing: 3.5px; }
+.mgmt-name{ font-size: 26px; margin-bottom: 14px; }
+.mgmt-divider{ margin-bottom: 14px; width: 32px; }
+
+.mgmt-text{
+  line-height: 1.75;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  -webkit-line-clamp: 4;
+}
+.mgmt-card.is-open .mgmt-text{ -webkit-line-clamp: unset; }
+
+.mgmt-more{
+  margin-top: 14px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  width: fit-content;
+  border-bottom: 1px solid rgba(201,169,110,0.35);
+}
+.mgmt-more:hover{ border-bottom-color: var(--gold); }
+
+@media (max-width:900px){
+  .mgmt-card, .mgmt-card.full-width{
+    grid-template-columns: 1fr !important;
+  }
+  .mgmt-photo{
+    min-height: 220px !important;
+    aspect-ratio: 16/10;
+  }
+  .mgmt-body{ padding: 18px 18px 20px; }
+  .mgmt-name{ font-size: 22px; }
+  .mgmt-text{ -webkit-line-clamp: 5; }
+}
+
+/* 5) TESTIMONIALS – un pic mai compacte */
+.testi-card { padding: 32px 28px; }
+.testi-text { line-height: 1.65; }
+
+/* =========================
+   CAROUSEL (1 card per view) + DOTS + GOLD HAMBURGER
+   ========================= */
+
+/* Gold hamburger button (matches gold accents) */
+.hamburger{
+  border:1px solid rgba(201,169,110,0.35);
+  border-radius:12px;
+  padding:10px 10px;
+  background:rgba(201,169,110,0.08);
+  backdrop-filter: blur(8px);
+}
+.hamburger span{ background:var(--gold); height:2px; width:22px; }
+.hamburger.open{ background:rgba(201,169,110,0.12); }
+nav.scrolled .hamburger{ background:rgba(201,169,110,0.10); }
+
+/* Generic dots */
+.carousel-dots{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:14px;
+}
+.carousel-dots button{
+  width:7px; height:7px;
+  border-radius:999px;
+  border:1px solid rgba(201,169,110,0.35);
+  background:transparent;
+  padding:0;
+  cursor:pointer;
+}
+.carousel-dots button.is-active{
+  background:var(--gold);
+  border-color:rgba(201,169,110,0.95);
+}
+
+/* SERVICES (mobile): 2-col grid (3 rows visible when collapsed) */
+@media (max-width:900px){
+  .services-section{ padding-left:20px; padding-right:20px; }
+  .services-grid{
+    display:grid !important;
+    overflow:visible;
+    scroll-snap-type:none;
+    -webkit-overflow-scrolling:auto;
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:6px;
+    padding-bottom:0;
+  }
+  .service-item{
+    padding:22px 16px;
+    border:1px solid var(--border);
+    border-bottom:2px solid rgba(201,169,110,0.0);
+    min-height:0;
+  }
+  .service-item-num{ font-size:34px; margin-bottom:10px; }
+  .service-item-name{ font-size:18px; }
+  .service-item-desc{
+    font-size:10px;
+    line-height:1.75;
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    -webkit-line-clamp:5;
+  }
+  /* hide IG dots for services (not a carousel anymore) */
+  .carousel-dots[data-dots^="services-"]{ display:none !important; }
+}
+
+
+/* TEAM: 1 big card per swipe + dots */
+@media (max-width:900px){
+  .team-section{ padding-left:20px; padding-right:20px; }
+  .team-grid{
+    display:flex !important;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    gap:12px;
+    padding-bottom:8px;
+  }
+  .team-grid::-webkit-scrollbar{ height:0; }
+  .team-card{
+    flex:0 0 calc(100vw - 40px);
+    max-width: calc(100vw - 40px);
+    scroll-snap-align:center;
+    border:1px solid var(--border);
+    border-radius:14px;
+  }
+  .team-photo{ aspect-ratio:3/4; }
+  .team-name{ font-size:22px; }
+  .team-role{ font-size:10px; letter-spacing:2.2px; }
+}
+
+
+/* =========================
+   UX FIX PATCH (2026-03-04)
+   - hamburger safe top
+   - hide desktop dots + hide desktop "vezi" buttons
+   - management cards bigger on mobile
+   - team carousel stable height (no up/down jank)
+   ========================= */
+
+/* 1) Hamburger/menu positioning safety */
+@media (max-width:900px){
+  nav{ 
+    top: calc(var(--promo-total) + 6px);
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .hamburger{ margin-top: 0; }
+  /* ensure menu overlay starts BELOW promo bar, not under/over it */
+  .nav-links.open{
+    top: var(--promo-total);
+    padding-top: 18px;
+  }
+}
+
+/* 2) Dots only on mobile (team + testimonials) */
+@media (min-width:901px){
+  .carousel-dots{ display:none !important; }
+}
+
+/* 3) Services: no "vezi" button on desktop + show all services on desktop */
+@media (min-width:901px){
+  /* the services "Vezi toate serviciile" button uses .mgmt-more class */
+  #tab-stoma .mgmt-more, #panel-estetica .mgmt-more, #panel-derma .mgmt-more{ display:none !important; }
+  /* disable desktop collapsing, keep grid complete */
+  .services-grid.is-collapsed .service-item:nth-child(n+7){ display:block !important; }
+}
+
+/* 4) Management cards: bigger photos & more breathing room on mobile */
+@media (max-width:900px){
+  .mgmt-grid{ gap: 12px; }
+  .mgmt-card, .mgmt-card.full-width{
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .mgmt-photo{
+    min-height: 260px !important;
+    aspect-ratio: 4/3;
+  }
+  .mgmt-photo img{ object-position: center 15%; }
+  .mgmt-body{ padding: 18px 18px 22px; }
+  .mgmt-role{ font-size: 9px; letter-spacing: 3.2px; }
+  .mgmt-name{ font-size: 24px; }
+}
+
+/* 5) Team carousel: keep card height constant so the page doesn't jump */
+@media (max-width:900px){
+  .team-grid{
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+  .team-card{
+    position: relative;
+    aspect-ratio: 3 / 4;
+    height: auto;
+  }
+  .team-photo{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    aspect-ratio: unset;
+  }
+  .team-info{
+    position:absolute;
+    left:0; right:0; bottom:0;
+  }
+}
+
+
+
+/* =========================
+   UX FIX PATCH v3 (2026-03-04)
+   Fixes requested:
+   - hamburger not clipped (below promo bar)
+   - remove "vezi mai mult" on desktop (services + management/founders)
+   - management cards bigger on mobile
+   - dots only on mobile
+   - stop "up/down" jank on mobile carousels (disable reveal motion)
+   ========================= */
+
+/* 1) Hamburger/menu positioning safety (no extra +6px) */
+@media (max-width:900px){
+  nav{
+    top: var(--promo-total) !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    min-height: 64px;
+    animation: none !important;
+  }
+  .hamburger{ margin-top:0 !important; }
+  .nav-links.open{
+    top: var(--promo-total) !important; /* starts below promo bar */
+    padding-top: 18px;
+  }
+}
+
+/* 2) Dots only on mobile */
+@media (min-width:901px){
+  .carousel-dots{ display:none !important; }
+}
+
+/* 3) Desktop: remove “Vezi mai mult / Citește mai mult” buttons + show full text */
+@media (min-width:901px){
+  /* Services: show all, no CTA button */
+  #panel-stoma .mgmt-more,
+  #panel-estetica .mgmt-more,
+  #panel-derma .mgmt-more{ display:none !important; }
+
+  /* Management/founders: show full bio, no CTA button */
+  .management-section .mgmt-more{ display:none !important; }
+  .management-section .mgmt-text{
+    display:block !important;
+    overflow:visible !important;
+    -webkit-line-clamp: unset !important;
+  }
+}
+
+/* 4) Management cards bigger + photos bigger on mobile */
+@media (max-width:900px){
+  .management-section{ padding-left:20px; padding-right:20px; }
+  .mgmt-grid{ gap: 14px !important; }
+  .mgmt-card, .mgmt-card.full-width{
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .mgmt-photo{
+    min-height: 340px !important;
+    aspect-ratio: 3 / 4 !important;
+  }
+  .mgmt-photo img{ object-position: center 12% !important; }
+  .mgmt-body{ padding: 20px 18px 24px !important; }
+  .mgmt-name{ font-size: 26px !important; margin-bottom: 14px !important; }
+  .mgmt-text{
+    font-size: 11.5px !important;
+    line-height: 1.8 !important;
+    -webkit-line-clamp: 6 !important;
+  }
+}
+@media (max-width:480px){
+  .mgmt-photo{ min-height: 300px !important; }
+}
+
+/* 5) Stop “up/down” motion inside swipe carousels on mobile (team + reviews) */
+@media (max-width:900px){
+  .team-grid .reveal,
+  .testi-grid .reveal{
+    opacity:1 !important;
+    transform:none !important;
+    transition:none !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<!-- PROMO BAR -->
+<div class="promo-bar">
+<div class="promo-container">
+<div class="promo-desktop">
+<span class="promo-text">
+        Concept demo • Conținut orientativ • Dezvoltat de sky.ro •
+        <a href="mailto:dan.trifan@sky.ro">dan.trifan@sky.ro</a>
+        <a href="tel:+40720088880">+40 720 088 880</a>
+</span>
+<a class="promo-btn" href="https://wa.me/40720088880" rel="noopener noreferrer" target="_blank">WhatsApp</a>
+</div>
+<div class="promo-mobile">
+<div class="truncate">Concept demo</div>
+<div class="no-wrap">Dezvoltat de sky.ro</div>
+<a href="tel:+40720088880">+4 0720 088 880</a>
+</div>
+</div>
+</div>
+<!-- WHATSAPP FLOATING BUTTON -->
+<a aria-label="Chat pe WhatsApp" href="https://wa.me/40720088880" onmouseout="this.style.transform='scale(1)'" onmouseover="this.style.transform='scale(1.1)'" rel="noopener noreferrer" style="position:fixed; bottom:90px; right:24px; z-index:9998; display:flex; align-items:center; justify-content:center; width:56px; height:56px; background-color:#25D366; color:white; border-radius:9999px; box-shadow:0 10px 25px rgba(37,211,102,0.4); transition:all 0.3s;" target="_blank">
+<svg fill="currentColor" style="width:30px;height:30px;" viewbox="0 0 24 24">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path>
+</svg>
+</a>
+<!-- FLOATING CTA -->
+<div class="floating-cta" id="floatingCta">
+<span class="floating-cta-dot"></span>
+<span class="floating-cta-text">Consultație Gratuită</span>
+<a href="#contact">Programează-te →</a>
+</div>
+<!-- BACK TO TOP -->
+<button aria-label="Sus" class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<svg fill="none" height="14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><polyline points="18,15 12,9 6,15"></polyline></svg>
+</button>
+<!-- NAV -->
+<nav id="mainNav">
+<div class="nav-logo">
+<img alt="Dr. Kurbe Center" onerror="this.style.display='none'; document.querySelector('.nav-logo-text').style.display='block'" src="https://drkurbe.com/_next/image?url=%2Flogo.png&amp;w=256&amp;q=75"/>
+<span class="nav-logo-text">DR. KURBE</span>
+</div>
+<ul class="nav-links" id="navLinks">
+<li><a href="#servicii" onclick="closeMenu()">Servicii</a></li>
+<li><a href="#despre" onclick="closeMenu()">Despre</a></li>
+<li><a href="#echipa" onclick="closeMenu()">Echipa</a></li>
+<li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+</ul>
+<div style="display:flex;align-items:center;gap:16px">
+<a class="nav-cta" href="#contact">Programare</a>
+<button aria-label="Meniu" class="hamburger" id="hamburger" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+<!-- HERO -->
+<section class="hero" id="hero">
+<div class="hero-bg">
+<img alt="Dr. Kurbe Center" onerror="this.src='https://drkurbe.com/stomatologie/Landing-page/Hero.jpg'" src="https://drkurbe.com/hero.png"/>
+</div>
+<div class="hero-content">
+<div class="hero-tag">Dental &amp; Aesthetic Center · București</div>
+<h1 class="hero-title">
+      Zâmbetul tău,<br/>
+<em>arta noastră</em>
+</h1>
+<p class="hero-desc">
+      La Dr. Kurbe Center, îmbinăm știința medicală cu arta esteticii pentru a crea rezultate naturale, armonioase și de durată — de la stomatologie complexă până la rejuvenare facială.
+    </p>
+<div class="hero-btns">
+<a class="btn-gold" href="#contact">Consultație Gratuită</a>
+<a class="btn-outline" href="#servicii">Descoperă serviciile →</a>
+</div>
+</div>
+<div class="hero-scroll">Derulează</div>
+<div class="hero-stats">
+<div class="stat">
+<span class="stat-num" data-target="10000">0</span>
+<span class="stat-lbl">Clienți mulțumiți</span>
+</div>
+<div class="stat">
+<span class="stat-num" data-target="15">0</span>
+<span class="stat-lbl">Medici specialiști</span>
+</div>
+<div class="stat">
+<span class="stat-num" data-suffix="+" data-target="53">0</span>
+<span class="stat-lbl">Servicii</span>
+</div>
+</div>
+</section>
+<!-- MARQUEE -->
+<div class="ornament" style="padding:32px 60px 0"><span class="ornament-diamond"></span></div>
+<div class="marquee-wrap">
+<div class="marquee-track">
+<span class="marquee-item">Stomatologie</span>
+<span class="marquee-item">Estetică Facială</span>
+<span class="marquee-item">Dermatologie</span>
+<span class="marquee-item">Hollywood Smile</span>
+<span class="marquee-item">Implantologie</span>
+<span class="marquee-item">Tratamente Laser</span>
+<span class="marquee-item">Chirurgie Plastică</span>
+<span class="marquee-item">Anti-Aging</span>
+<span class="marquee-item">Ortodonție</span>
+<span class="marquee-item">PRP &amp; Regenerare</span>
+<span class="marquee-item">Stomatologie</span>
+<span class="marquee-item">Estetică Facială</span>
+<span class="marquee-item">Dermatologie</span>
+<span class="marquee-item">Hollywood Smile</span>
+<span class="marquee-item">Implantologie</span>
+<span class="marquee-item">Tratamente Laser</span>
+<span class="marquee-item">Chirurgie Plastică</span>
+<span class="marquee-item">Anti-Aging</span>
+<span class="marquee-item">Ortodonție</span>
+<span class="marquee-item">PRP &amp; Regenerare</span>
+</div>
+</div>
+<!-- DEPARTMENTS -->
+<section class="departments" id="servicii">
+<div class="dept-header reveal">
+<div>
+<div class="section-tag">Specializările noastre</div>
+<h2 class="section-title">Trei departamente,<br/><em>un singur centru</em></h2>
+</div>
+<a class="dept-link" href="#contact">Toate serviciile →</a>
+</div>
+<div class="dept-grid">
+<a class="dept-card reveal" href="#tab-stoma" onclick="openTab('stoma'); return false;">
+<img alt="Stomatologie" src="https://drkurbe.com/_next/image?url=%2Fstomatologie%2FLanding-page%2FStomatologie1.jpg&amp;w=1920&amp;q=75"/>
+<div class="dept-card-overlay"></div>
+<div class="dept-card-body">
+<span class="dept-card-num">01</span>
+<h3 class="dept-card-title">Stomatologie</h3>
+<span class="dept-card-sub">Estetică dentară · Implantologie · Ortodonție</span>
+<p class="dept-card-desc">De la fațete ceramice și Hollywood Smile până la implanturi și aparate dentare invizibile — soluții complete pentru un zâmbet perfect.</p>
+<span class="dept-card-arrow"></span>
+</div>
+</a>
+<a class="dept-card reveal d1" href="#tab-estetica" onclick="openTab('estetica'); return false;">
+<img alt="Estetică" src="https://drkurbe.com/_next/image?url=%2Festetica%2FLanding-page%2FInterventii-minim-evazive%2FHero.jpg&amp;w=1920&amp;q=75"/>
+<div class="dept-card-overlay"></div>
+<div class="dept-card-body">
+<span class="dept-card-num">02</span>
+<h3 class="dept-card-title">Estetică Medicală</h3>
+<span class="dept-card-sub">Facial · Corporal · Anti-Aging</span>
+<p class="dept-card-desc">Tratamente minim invazive, laser, chirurgie plastică și perfuzii longevitate — pentru o versiune îmbunătățită, naturală a ta.</p>
+<span class="dept-card-arrow"></span>
+</div>
+</a>
+<a class="dept-card reveal d2" href="#tab-derma" onclick="openTab('derma'); return false;">
+<img alt="Dermatologie" src="https://drkurbe.com/dermatologie/Landing-page/Hero.jpg"/>
+<div class="dept-card-overlay"></div>
+<div class="dept-card-body">
+<span class="dept-card-num">03</span>
+<h3 class="dept-card-title">Dermatologie</h3>
+<span class="dept-card-sub">Diagnostic · Tratament · Prevenție</span>
+<p class="dept-card-desc">Diagnosticăm și tratăm acnee, alopecie, psoriazis, melanom și peste 20 de afecțiuni cutanate cu protocoale personalizate.</p>
+<span class="dept-card-arrow"></span>
+</div>
+</a>
+</div>
+</section>
+<!-- SERVICES TABS -->
+<section class="services-section" id="tab-stoma">
+<div class="reveal">
+<div class="section-tag">Ce oferim</div>
+<h2 class="section-title" style="margin-bottom:52px">Serviciile noastre <em>premium</em></h2>
+</div>
+<div class="tabs-nav reveal">
+<button class="tab-btn active" onclick="openTab('stoma')">Stomatologie</button>
+<button class="tab-btn" id="btn-estetica" onclick="openTab('estetica')">Estetică Medicală</button>
+<button class="tab-btn" id="btn-derma" onclick="openTab('derma')">Dermatologie</button>
+</div>
+<div class="tab-panel active" id="panel-stoma">
+<div class="services-grid is-collapsed" data-carousel="services-1">
+<div class="service-item reveal"><div class="service-item-num">01</div><h4 class="service-item-name">Hollywood Smile</h4><p class="service-item-desc">Transformare dentară completă combinând fațete, albire și corecții ortodontice pentru un zâmbet de celebrity.</p></div>
+<div class="service-item reveal d1"><div class="service-item-num">02</div><h4 class="service-item-name">Fațete Dentare</h4><p class="service-item-desc">Soluție minim invazivă din ceramică premium pentru dinți cu imperfecțiuni — aspect natural și radiant.</p></div>
+<div class="service-item reveal d2"><div class="service-item-num">03</div><h4 class="service-item-name">Implant Dentar</h4><p class="service-item-desc">Restaurarea dinților lipsă cu implanturi titanice de ultimă generație, pentru o funcție masticatorie și estetică completă.</p></div>
+<div class="service-item reveal d3"><div class="service-item-num">04</div><h4 class="service-item-name">All on 4 / All on 6</h4><p class="service-item-desc">Dantura completă fixă pe 4 sau 6 implanturi — alternativa durabilă la proteze tradiționale.</p></div>
+<div class="service-item reveal"><div class="service-item-num">05</div><h4 class="service-item-name">Aparat Invizibil Spark</h4><p class="service-item-desc">Gutiere transparente personalizate pentru alinierea discretă și confortabilă a dinților, fără brackets metalice.</p></div>
+<div class="service-item reveal d1"><div class="service-item-num">06</div><h4 class="service-item-name">Aparat Damon</h4><p class="service-item-desc">Sistem autoligaturant de ultimă generație — tratament ortodontic mai rapid, mai confortabil și cu rezultate armonioase.</p></div>
+<div class="service-item reveal d2"><div class="service-item-num">07</div><h4 class="service-item-name">Dental Spa</h4><p class="service-item-desc">Pachet complet: detartraj, periaj profesional, AirFlow, albire și radiografie — totul într-o singură vizită relaxantă.</p></div>
+<div class="service-item reveal d3"><div class="service-item-num">08</div><h4 class="service-item-name">CT Dentar 3D</h4><p class="service-item-desc">Tomografie computerizată pentru planificarea chirurgicală precisă, utilizând ghid digital CAD/CAM.</p></div>
+</div><div class="carousel-dots" data-dots="services-1"></div>
+<button class="mgmt-more" onclick="toggleServices(this)" type="button">Vezi toate serviciile →</button>
+</div>
+<div class="tab-panel" id="panel-estetica">
+<div class="services-grid is-collapsed" data-carousel="services-2">
+<div class="service-item reveal"><div class="service-item-num">01</div><h4 class="service-item-name">Intervenții Minim Invazive</h4><p class="service-item-desc">Botox, fillere cu acid hialuronic, biorevitalizare — rezultate naturale fără intervenție chirurgicală.</p></div>
+<div class="service-item reveal d1"><div class="service-item-num">02</div><h4 class="service-item-name">Chirurgie Plastică</h4><p class="service-item-desc">Proceduri chirurgicale estetice realizate de Dr. Gabriela Constantinică — chirurg plastician cu experiență internațională.</p></div>
+<div class="service-item reveal d2"><div class="service-item-num">03</div><h4 class="service-item-name">Laser Fracțional CO₂</h4><p class="service-item-desc">Rejuvenare cutanată profundă, eliminarea cicatricilor și petelor, textură îmbunătățită și lifting non-chirurgical.</p></div>
+<div class="service-item reveal d3"><div class="service-item-num">04</div><h4 class="service-item-name">Epilare Definitivă Laser</h4><p class="service-item-desc">Tehnologie trimodală Diodă / Alexandrite / Nd-YAG pentru epilare permanentă pe orice tip de ten și culoare de păr.</p></div>
+<div class="service-item reveal"><div class="service-item-num">05</div><h4 class="service-item-name">Anti-Aging &amp; Longevitate</h4><p class="service-item-desc">Stimulare colagen, lifting facial, tratamente de regenerare celulară pentru un aspect tânăr și sănătos.</p></div>
+<div class="service-item reveal d1"><div class="service-item-num">06</div><h4 class="service-item-name">Perfuzii &amp; Longevitate</h4><p class="service-item-desc">Cocktail-uri vitaminice personalizate și tratamente IV pentru energie, imunitate și regenerare din interior.</p></div>
+<div class="service-item reveal d2"><div class="service-item-num">07</div><h4 class="service-item-name">Tratamente Faciale</h4><p class="service-item-desc">Protocoale faciale premium personalizate, hidratare profundă, curățare și revitalizare pentru fiecare tip de ten.</p></div>
+<div class="service-item reveal d3"><div class="service-item-num">08</div><h4 class="service-item-name">Tratamente Scalp &amp; Păr</h4><p class="service-item-desc">Soluții avansate anti-cădere, tratament păr alb prematur și regenerare foliculară cu PRP.</p></div>
+</div><div class="carousel-dots" data-dots="services-2"></div>
+<button class="mgmt-more" onclick="toggleServices(this)" type="button">Vezi toate serviciile →</button>
+</div>
+<div class="tab-panel" id="panel-derma">
+<div class="services-grid is-collapsed" data-carousel="services-3">
+<div class="service-item reveal"><div class="service-item-num">01</div><h4 class="service-item-name">Acnee &amp; Dermatite</h4><p class="service-item-desc">Diagnostic și tratament personalizat pentru acnee, dermatită atopică și seboreică, cu protocoale pe termen lung.</p></div>
+<div class="service-item reveal d1"><div class="service-item-num">02</div><h4 class="service-item-name">Alopecie</h4><p class="service-item-desc">Tratarea căderii părului cu terapii moderne, inclusiv PRP, mezoterapie capilară și soluții farmacologice avansate.</p></div>
+<div class="service-item reveal d2"><div class="service-item-num">03</div><h4 class="service-item-name">Nevi &amp; Papiloame</h4><p class="service-item-desc">Examinare dermatoscopică digitală și îndepărtare chirurgicală sau laser a alunițelor și excrescențelor.</p></div>
+<div class="service-item reveal d3"><div class="service-item-num">04</div><h4 class="service-item-name">Cancer de Piele</h4><p class="service-item-desc">Screening dermoscopic, diagnosticare precoce și tratament pentru keratoze actinice și leziuni maligne.</p></div>
+<div class="service-item reveal"><div class="service-item-num">05</div><h4 class="service-item-name">Psoriazis &amp; Urticarie</h4><p class="service-item-desc">Abordare integrativă pentru afecțiuni cronice inflamatorii, cu tratamente biologice și topice personalizate.</p></div>
+<div class="service-item reveal d1"><div class="service-item-num">06</div><h4 class="service-item-name">Vitiligo &amp; Melasmă</h4><p class="service-item-desc">Tratament depigmentare și repigmentare, fototerapie și protocoale hormonale pentru pete cutanate.</p></div>
+<div class="service-item reveal d2"><div class="service-item-num">07</div><h4 class="service-item-name">Cuperoza &amp; Vase</h4><p class="service-item-desc">Tratament laser și IPL pentru vase dilatate, roșeață persistentă și couperoza facială.</p></div>
+<div class="service-item reveal d3"><div class="service-item-num">08</div><h4 class="service-item-name">Hiperhidroză</h4><p class="service-item-desc">Tratament transpirație excesivă prin injecții botulinum toxin cu rezultate de lungă durată.</p></div>
+</div><div class="carousel-dots" data-dots="services-3"></div>
+<button class="mgmt-more" onclick="toggleServices(this)" type="button">Vezi toate serviciile →</button>
+</div>
+</section>
+<!-- ABOUT -->
+<section class="about" id="despre">
+<div class="about-inner">
+<div class="about-left reveal">
+<div class="about-img-wrap">
+<img alt="Dr. Kurbe Center" class="about-img" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fstomatologie%2FLanding-page%2FStomatologie2.jpg&amp;w=1920&amp;q=75'" src="about1.webp"/>
+<div class="about-badge">
+<span class="about-badge-n">15+</span>
+<span class="about-badge-t">Ani Experiență</span>
+</div>
+</div>
+</div>
+<div class="about-right reveal d1">
+<div class="section-tag">Despre noi</div>
+<h2 class="section-title" style="margin-bottom:0">Medicină cu <em>inimă</em><br/>și sens</h2>
+<blockquote class="about-quote">
+        "Frumusețea nu înseamnă doar un zâmbet perfect, ci echilibrul dintre estetică, sănătate și încrederea în sine."
+      </blockquote>
+<p class="about-text">La Dr. Kurbe Dental &amp; Aesthetic, îmbinăm știința medicală cu arta esteticii pentru a crea rezultate naturale, armonioase și de durată. Suntem o clinică modernă, dedicată perfecțiunii, care oferă servicii integrate de stomatologie și estetică facială &amp; corporală, într-un mediu elegant, sigur și relaxant.</p>
+<p class="about-text">Echipa noastră de medici specialiști gândește moral și acționează cu integritate, oferind soluții personalizate pentru fiecare pacient. Folosim tehnologii de ultimă generație, materiale premium și tehnici inovatoare.</p>
+<div class="about-pills">
+<span class="pill">Tehnologie CAD/CAM</span>
+<span class="pill">Plată în rate</span>
+<span class="pill">15 Medici Specialiști</span>
+<span class="pill">Sector 3, București</span>
+<span class="pill">Program extins</span>
+<span class="pill">Certificare internațională</span>
+</div>
+</div>
+</div>
+</section>
+<!-- MANAGEMENT -->
+<section class="management-section" id="management">
+<div class="mgmt-header reveal">
+<div class="section-tag">Conducere</div>
+<h2 class="section-title">Management &amp; <em>Fondatori</em></h2>
+</div>
+<div class="mgmt-grid">
+<!-- FOUNDER - full width -->
+<div class="mgmt-card full-width reveal">
+<div class="mgmt-photo">
+<img alt="Dr. Nael Kurbe" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fstomatologie%2FLanding-page%2FStomatologie2.jpg&amp;w=1920&amp;q=75'" src="NAEL KURBE.webp"/>
+<div class="mgmt-photo-overlay"></div>
+</div>
+<div class="mgmt-body">
+<div class="mgmt-role">Fondator • Kurbe Group</div>
+<h3 class="mgmt-name">Dr. Nael Kurbe</h3>
+<div class="mgmt-divider"></div>
+<p class="mgmt-text">Dr. Nael Kurbe este un om de afaceri vizionar și unul dintre antreprenorii respectați ai mediului de business din România. Stabilit în România de la o vârstă fragedă, a construit pas cu pas un portofoliu divers de companii de succes, dezvoltându-și reputația prin seriozitate, inovație și leadership strategic.</p>
+<p class="mgmt-text" style="margin-top:16px">În calitate de fondator al Kurbe Group, Dr. Nael Kurbe a creat un ecosistem de branduri care reflectă excelență, eleganță și încredere. Viziunea sa merge dincolo de succesul de moment — el construiește un <em style="color:var(--gold);font-style:italic">legacy de familie</em>, bazat pe valori, inovație și dedicare, menită să inspire generațiile viitoare.</p>
+</div>
+</div>
+<!-- MANAGING DIRECTOR -->
+<div class="mgmt-card reveal d1">
+<div class="mgmt-photo">
+<img alt="Nada Kurbe" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FNADA%20KURBE.jpeg&amp;w=640&amp;q=100'" src="NADA KURBE.webp"/>
+<div class="mgmt-photo-overlay"></div>
+</div>
+<div class="mgmt-body">
+<div class="mgmt-role">Managing Director</div>
+<h3 class="mgmt-name">Nada Kurbe</h3>
+<div class="mgmt-divider"></div>
+<p class="mgmt-text">Cu un simț rafinat al esteticii și al detaliului, Nada Kurbe aduce la Dr. Kurbe Center o viziune globală și o experiență solidă în leadership. Arhitect de formație, cu peste 19 ani de experiență în conducerea companiilor din Emiratele Arabe Unite, ea a transformat pasiunea pentru frumusețe, echilibru și longevitate într-o filozofie de viață și de business.</p>
+<p class="mgmt-text" style="margin-top:16px">Alături de sora ei, a creat Dr. Kurbe Center — un spațiu în care știința, frumusețea și emoția se întâlnesc. Sub conducerea ei, clinica a devenit un reper al inovației și excelenței.</p>
+</div>
+</div>
+<!-- DIRECTOR MEDICAL -->
+<div class="mgmt-card reveal d2">
+<div class="mgmt-photo">
+<img alt="Dr. Mawada Kurbe" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FMAWADA%20KURBE.jpg&amp;w=640&amp;q=100'" src="MAWADA KURBE.webp"/>
+<div class="mgmt-photo-overlay"></div>
+</div>
+<div class="mgmt-body">
+<div class="mgmt-role">Director Medical • Chirurgie Orală</div>
+<h3 class="mgmt-name">Dr. Mawada Kurbe</h3>
+<div class="mgmt-divider"></div>
+<p class="mgmt-text">Dr. Mawada Kurbe este medic stomatolog cu o experiență de peste 15 ani, specializat în chirurgie orală și implantologie, cu competență în estetică dentară și specialist în radiologie.</p>
+<p class="mgmt-text" style="margin-top:16px">Pasiunea ei pentru precizie, estetică și perfecțiune se reflectă în fiecare tratament. În prezent, în calitate de Director Medical, coordonează echipa medicală și impune standarde înalte de excelență și inovație.</p>
+</div>
+</div>
+<!-- OPERATIONAL MANAGER -->
+<div class="mgmt-card reveal d1" style="grid-column:1/-1">
+<div class="mgmt-photo">
+<img alt="Abdoul R. Aboukaf" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fstomatologie%2FLanding-page%2FStomatologie1.jpg&amp;w=1920&amp;q=75'" src="ABDUL RAZZAK ABU KAF.webp"/>
+<div class="mgmt-photo-overlay"></div>
+</div>
+<div class="mgmt-body">
+<div class="mgmt-role">Operational Manager</div>
+<h3 class="mgmt-name">Abdoul R. Aboukaf</h3>
+<div class="mgmt-divider"></div>
+<p class="mgmt-text">Dr. Kurbe Medical Center este unul dintre cele mai moderne cabinete stomatologice din București, fiind conceput și construit încă de la început cu scopul de a deveni una dintre clinicile de top din România. Ne dorim să oferim pacienților noștri tratamente premium realizate de profesioniști în domeniu.</p>
+<p class="mgmt-text" style="margin-top:16px">În cadrul clinicii noastre poți beneficia și de plata în rate pentru tratamentele medicale de lungă durată. Te așteptăm cu zâmbetul pe buze la Dr. Kurbe Center!</p>
+</div>
+</div>
+</div>
+</section>
+<!-- TEAM -->
+<section class="team-section" id="echipa">
+<div class="team-hdr reveal">
+<div>
+<div class="section-tag">Specialiști dedicați</div>
+<h2 class="section-title">Echipa Dr. <em>Kurbe</em></h2>
+</div>
+<a class="dept-link" href="#contact">Programează-te →</a>
+</div>
+<div class="team-grid" data-carousel="team-1">
+<div class="team-card reveal">
+<div class="team-photo">
+<img alt="Nada Kurbe" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FNADA%20KURBE.jpeg&amp;w=640&amp;q=100'" src="NADA KURBE.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Nada Kurbe</h4>
+<span class="team-role">Managing Director</span>
+</div>
+</div>
+<div class="team-card reveal d1">
+<div class="team-photo">
+<img alt="Dr. Mawada Kurbe" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FMAWADA%20KURBE.jpg&amp;w=640&amp;q=100'" src="MAWADA KURBE.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Dr. Mawada Kurbe</h4>
+<span class="team-role">General Medical Director · Chirurgie Dento-Alveolară</span>
+</div>
+</div>
+<div class="team-card reveal d2">
+<div class="team-photo">
+<img alt="Abdul Razzak Abu Kaf" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FSOFIAN%20ABU%20NASRA.jpg&amp;w=640&amp;q=100'" src="ABDUL RAZZAK ABU KAF.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Abdul Razzak Abu Kaf</h4>
+<span class="team-role">Operational Manager</span>
+</div>
+</div>
+<div class="team-card reveal d3">
+<div class="team-photo">
+<img alt="Dr. Sari Jaber" src="https://drkurbe.com/_next/image?url=%2Fteam-images%2FDR.%20SARI%20JABER.jpg&amp;w=640&amp;q=100"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Dr. Sari Jaber</h4>
+<span class="team-role">Medic Ortodont</span>
+</div>
+</div>
+<div class="team-card reveal d4">
+<div class="team-photo">
+<img alt="Samira Elwakel" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FNADA%20KURBE.jpeg&amp;w=640&amp;q=100'" src="SAMIRA ELWAKEL.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Samira Elwakel</h4>
+<span class="team-role">Manager Relații Clienți</span>
+</div>
+</div>
+<div class="team-card reveal">
+<div class="team-photo">
+<img alt="Sofian Abu Nasra" src="https://drkurbe.com/_next/image?url=%2Fteam-images%2FSOFIAN%20ABU%20NASRA.jpg&amp;w=640&amp;q=100"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Sofian Abu Nasra</h4>
+<span class="team-role">Chirurgie Dento-Alveolară</span>
+</div>
+</div>
+<div class="team-card reveal d1">
+<div class="team-photo">
+<img alt="Dr. Alina Mogoș" src="https://drkurbe.com/_next/image?url=%2Fteam-images%2FDR.%20ALINA%20MOGOS.jpg&amp;w=640&amp;q=100"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Dr. Alina Mogoș</h4>
+<span class="team-role">Medic Dentist Generalist</span>
+</div>
+</div>
+<div class="team-card reveal d2">
+<div class="team-photo">
+<img alt="Dr. Heba Zehrawai" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FDR.%20BIANCA%20NEAGU.jpg&amp;w=640&amp;q=100'" src="DR HEBA ZEHRAWAI.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Dr. Heba Zehrawai</h4>
+<span class="team-role">Medic Dentist Generalist</span>
+</div>
+</div>
+<div class="team-card reveal d3">
+<div class="team-photo">
+<img alt="Dr. Bianca Neagu" src="https://drkurbe.com/_next/image?url=%2Fteam-images%2FDR.%20BIANCA%20NEAGU.jpg&amp;w=640&amp;q=100"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Dr. Bianca Neagu</h4>
+<span class="team-role">Medic Endodont</span>
+</div>
+</div>
+<div class="team-card reveal d4">
+<div class="team-photo">
+<img alt="Dr. Roxana Miu" src="https://drkurbe.com/_next/image?url=%2Fteam-images%2FDR%20ROXANA%20MIU.jpg&amp;w=640&amp;q=100"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Dr. Roxana Miu</h4>
+<span class="team-role">Medic Ortodont</span>
+</div>
+</div>
+<div class="team-card reveal">
+<div class="team-photo">
+<img alt="Dr. Gabriela Constantinică" src="https://drkurbe.com/_next/image?url=%2Fteam-images%2FDR.%20GABRIELA%20CONSTANTINICA.jpg&amp;w=640&amp;q=100"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Dr. Gabriela Constantinică</h4>
+<span class="team-role">Chirurg Plastician</span>
+</div>
+</div>
+<div class="team-card reveal d1">
+<div class="team-photo">
+<img alt="Tîntaru Ancuța" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FDR.%20ALINA%20MOGOS.jpg&amp;w=640&amp;q=100'" src="TINTARU ANCUTA.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Tîntaru Ancuța</h4>
+<span class="team-role">Cosmetolog</span>
+</div>
+</div>
+<div class="team-card reveal d2">
+<div class="team-photo">
+<img alt="Dr. Andra Gabureanu" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FDR.%20BIANCA%20NEAGU.jpg&amp;w=640&amp;q=100'" src="ANDRA.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Dr. Andra Gabureanu</h4>
+<span class="team-role">Medic Stomatolog Generalist</span>
+</div>
+</div>
+<div class="team-card reveal d3">
+<div class="team-photo">
+<img alt="Dr. Omar Alfahdawi" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FDR.%20SARI%20JABER.jpg&amp;w=640&amp;q=100'" src="OMAR.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Dr. Omar Alfahdawi</h4>
+<span class="team-role">Medic Dentist Generalist</span>
+</div>
+</div>
+<div class="team-card reveal d4">
+<div class="team-photo">
+<img alt="George Safta" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FSOFIAN%20ABU%20NASRA.jpg&amp;w=640&amp;q=100'" src="GEORGE SAFTA.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">George Safta</h4>
+<span class="team-role">Asistent Medical</span>
+</div>
+</div>
+<div class="team-card reveal">
+<div class="team-photo">
+<img alt="Ovidiu Hantătuc" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FSOFIAN%20ABU%20NASRA.jpg&amp;w=640&amp;q=100'" src="OVIDIU HANTATUC.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Ovidiu Hantătuc</h4>
+<span class="team-role">Asistent Medical</span>
+</div>
+</div>
+<div class="team-card reveal d1">
+<div class="team-photo">
+<img alt="Ludmila Dobó" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FNADA%20KURBE.jpeg&amp;w=640&amp;q=100'" src="LUDMILA DOBO.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Ludmila Dobó</h4>
+<span class="team-role">Asistent Medical</span>
+</div>
+</div>
+<div class="team-card reveal d2">
+<div class="team-photo">
+<img alt="Kinan Alhaj Hamoud" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FDR.%20SARI%20JABER.jpg&amp;w=640&amp;q=100'" src="KINAN ALHAJ HAMOUD.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Kinan Alhaj Hamoud</h4>
+<span class="team-role">Asistent Medical</span>
+</div>
+</div>
+<div class="team-card reveal d3">
+<div class="team-photo">
+<img alt="Lana Abu Nasra" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FNADA%20KURBE.jpeg&amp;w=640&amp;q=100'" src="LANA ABU NASRA- FRONT DESK.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Lana Abu Nasra</h4>
+<span class="team-role">Front Desk</span>
+</div>
+</div>
+<div class="team-card reveal d4">
+<div class="team-photo">
+<img alt="Mayar Kalaji" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FNADA%20KURBE.jpeg&amp;w=640&amp;q=100'" src="MAYAR KALAJI.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Mayar Kalaji</h4>
+<span class="team-role">Front Desk</span>
+</div>
+</div>
+<div class="team-card reveal">
+<div class="team-photo">
+<img alt="Melisa Vasile" onerror="this.src='https://drkurbe.com/_next/image?url=%2Fteam-images%2FDR.%20ALINA%20MOGOS.jpg&amp;w=640&amp;q=100'" src="MELISA VASILE.webp"/>
+<div class="team-photo-overlay"></div>
+</div>
+<div class="team-info">
+<h4 class="team-name">Melisa Vasile</h4>
+<span class="team-role">Asistent Medical</span>
+</div>
+</div>
+</div><div class="carousel-dots" data-dots="team-1"></div>
+</section>
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+<div class="reveal">
+<div class="section-tag">Experiențele pacienților</div>
+<h2 class="section-title">Ce spun <em>pacienții noștri</em></h2>
+</div>
+<div class="testi-grid" data-carousel="reviews-1">
+<div class="testi-card reveal">
+<div class="testi-stars">★ ★ ★ ★ ★</div>
+<p class="testi-text">"Clinica Dr. Kurbe este cu adevărat de excepție. Am venit pentru fațete dentare și am plecat cu un zâmbet pe care nu mi-l imaginam posibil. Profesionalism desăvârșit!"</p>
+<div class="testi-author">
+<div class="testi-avatar">A</div>
+<div><div class="testi-name">Andreea V.</div><div class="testi-sub">Fațete ceramice · Hollywood Smile</div></div>
+</div>
+</div>
+<div class="testi-card reveal d1">
+<div class="testi-stars">★ ★ ★ ★ ★</div>
+<p class="testi-text">"Dr. Mawada Kurbe mi-a schimbat viața. Implanturile dentare s-au integrat perfect, iar echipa a fost alături de mine la fiecare pas. Nu voi merge nicăieri altundeva."</p>
+<div class="testi-author">
+<div class="testi-avatar">M</div>
+<div><div class="testi-name">Mihai C.</div><div class="testi-sub">Implantologie · All on 6</div></div>
+</div>
+</div>
+<div class="testi-card reveal d2">
+<div class="testi-stars">★ ★ ★ ★ ★</div>
+<p class="testi-text">"Tratamentele de estetică sunt absolut naturale. Nimeni nu a ghicit că am făcut ceva — au crezut că pur și simplu arăt mai odihnită și mai tânără. Recomand cu toată încrederea!"</p>
+<div class="testi-author">
+<div class="testi-avatar">R</div>
+<div><div class="testi-name">Raluca D.</div><div class="testi-sub">Medicină Estetică · Anti-Aging</div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+<div class="contact-info reveal">
+<div class="section-tag">Contact &amp; Programare</div>
+<h2 class="section-title">Începe<br/><em>transformarea</em></h2>
+<p class="contact-desc">Prima consultație este gratuită și fără angajamente. Specialiștii noștri îți vor prezenta un plan personalizat adaptat nevoilor tale. Te așteptăm cu zâmbetul pe buze!</p>
+<div class="contact-items">
+<div class="contact-item">
+<div class="ci-icon">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="16"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+</div>
+<div><div class="ci-lbl">Adresă</div><div class="ci-val">Str. Delea Nouă nr. 23, Corp C1<br/>Sector 3, București</div></div>
+</div>
+<div class="contact-item">
+<div class="ci-icon">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="16"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+</div>
+<div><div class="ci-lbl">Telefon</div><div class="ci-val">0774 410 373<br/>0774 410 374<br/>0774 410 375</div></div>
+</div>
+<div class="contact-item">
+<div class="ci-icon">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="10"></circle><polyline points="12,6 12,12 16,14"></polyline></svg>
+</div>
+<div><div class="ci-lbl">Program</div><div class="ci-val">Luni – Vineri: 10:00 – 21:00<br/>Sâmbătă: 10:00 – 13:00<br/>Duminică: Închis</div></div>
+</div>
+</div>
+</div>
+<div class="contact-form reveal d1">
+<div class="form-tag">Formular de programare</div>
+<div class="form-row">
+<div class="form-group">
+<label class="form-label">Prenume</label>
+<input class="form-input" placeholder="Maria" type="text"/>
+</div>
+<div class="form-group">
+<label class="form-label">Nume</label>
+<input class="form-input" placeholder="Popescu" type="text"/>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label class="form-label">Telefon</label>
+<input class="form-input" placeholder="0774 xxx xxx" type="tel"/>
+</div>
+<div class="form-group">
+<label class="form-label">Email</label>
+<input class="form-input" placeholder="adresa@email.ro" type="email"/>
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Departament</label>
+<select class="form-select">
+<option disabled="" selected="" value="">Alege departamentul</option>
+<optgroup label="Stomatologie">
+<option>Hollywood Smile / Fațete Dentare</option>
+<option>Implant Dentar / All on 4/6</option>
+<option>Ortodonție (Aparat / Invizibil)</option>
+<option>Dental Spa / Igienizare</option>
+<option>Tratament Canal / Endodonție</option>
+<option>Altă problemă dentară</option>
+</optgroup>
+<optgroup label="Estetică Medicală">
+<option>Botox / Fillere</option>
+<option>Laser Fracțional CO₂</option>
+<option>Epilare Definitivă Laser</option>
+<option>Chirurgie Plastică</option>
+<option>Anti-Aging / Longevitate</option>
+</optgroup>
+<optgroup label="Dermatologie">
+<option>Acnee / Dermatite</option>
+<option>Alopecie / Căderea Părului</option>
+<option>Nevi / Papiloame / Veruci</option>
+<option>Altă afecțiune dermatologică</option>
+</optgroup>
+</select>
+</div>
+<div class="form-group">
+<label class="form-label">Mesaj</label>
+<textarea class="form-textarea" placeholder="Descrie pe scurt preocuparea sau întrebarea ta..."></textarea>
+</div>
+<button class="form-submit">Solicită Consultație Gratuită</button>
+<p class="form-note">Prin trimiterea formularului ești de acord cu Politica de Confidențialitate. Te vom contacta în maximum 24 de ore.</p>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div class="footer-top">
+<div>
+<div class="footer-logo">
+<img alt="Dr. Kurbe Center" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" src="https://drkurbe.com/_next/image?url=%2Flogo.png&amp;w=256&amp;q=75"/>
+<span class="nav-logo-text" style="font-size:18px; margin-bottom:16px;">DR. KURBE CENTER</span>
+</div>
+<p class="footer-desc">Clinică de excelență în stomatologie, estetică medicală și dermatologie. Știința medicală întâlnește arta esteticii pentru rezultate naturale, armonioase și de durată.</p>
+</div>
+<div>
+<h4 class="footer-col-h">Stomatologie</h4>
+<ul class="footer-list">
+<li><a href="#">Hollywood Smile</a></li>
+<li><a href="#">Fațete Dentare</a></li>
+<li><a href="#">Implant Dentar</a></li>
+<li><a href="#">Ortodonție</a></li>
+<li><a href="#">Dental Spa</a></li>
+</ul>
+</div>
+<div>
+<h4 class="footer-col-h">Estetică &amp; Derm.</h4>
+<ul class="footer-list">
+<li><a href="#">Tratamente Faciale</a></li>
+<li><a href="#">Epilare Laser</a></li>
+<li><a href="#">Chirurgie Plastică</a></li>
+<li><a href="#">Dermatologie</a></li>
+<li><a href="#">Anti-Aging</a></li>
+</ul>
+</div>
+<div>
+<h4 class="footer-col-h">Informații</h4>
+<ul class="footer-list">
+<li><a href="#">Despre Noi</a></li>
+<li><a href="#">Echipa</a></li>
+<li><a href="#">Prețuri &amp; Rate</a></li>
+<li><a href="#">Confidențialitate</a></li>
+<li><a href="#">ANPC</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bot">
+<span class="footer-copy">© 2025 Dr. Kurbe Center · Str. Delea Nouă 23, Sector 3, București</span>
+<div class="footer-crafted">
+<a href="https://sky.ro" target="_blank" rel="noopener">
+<span>crafted in the clouds by</span>
+<img src="skyro.png" alt="Skyro">
+</a>
+</div>
+<div class="footer-socials">
+<a class="soc" href="#">IG</a>
+<a class="soc" href="#">FB</a>
+<a class="soc" href="#">TK</a>
+</div>
+</div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // Tabs
+  function openTab(id) {
+    ['stoma','estetica','derma'].forEach(t => {
+      const panel = document.getElementById('panel-'+t);
+      const anchor = document.getElementById('tab-'+t);
+      if(panel) panel.classList.toggle('active', t===id);
+    });
+    document.querySelectorAll('.tab-btn').forEach((btn,i) => {
+      const ids = ['stoma','estetica','derma'];
+      btn.classList.toggle('active', ids[i]===id);
+    });
+    const section = document.getElementById('tab-stoma');
+    if(section) section.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    const ids = ['stoma','estetica','derma'];
+    btn.addEventListener('click', () => openTab(ids[i]));
+  });
+
+  
+
+// Management + Services expand/collapse
+function toggleMgmt(btn) {
+  const card = btn.closest('.mgmt-card');
+  if (!card) return;
+  card.classList.toggle('is-open');
+  btn.textContent = card.classList.contains('is-open') ? 'Restrânge ←' : 'Citește mai mult →';
+}
+
+function toggleServices(btn) {
+  const panel = btn.closest('.tab-panel');
+  const grid = panel ? panel.querySelector('.services-grid') : document.querySelector('.services-grid');
+  if (!grid) return;
+  grid.classList.toggle('is-collapsed');
+  btn.textContent = grid.classList.contains('is-collapsed') ? 'Vezi toate serviciile →' : 'Arată mai puține ←';
+}
+// Counter animation
+  function animCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || (target >= 1000 ? '+' : '');
+    const duration = 2200;
+    let start = null;
+    function step(ts) {
+      if(!start) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const val = Math.round(ease * target);
+      el.textContent = (target >= 1000 ? (val >= 10000 ? '10.000' : val.toLocaleString('ro')) : val) + suffix;
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) { animCounter(e.target); counterObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => counterObs.observe(el));
+
+  // Mobile menu
+  function toggleMenu() {
+    const links = document.getElementById('navLinks');
+    const ham = document.getElementById('hamburger');
+    links.classList.toggle('open');
+    ham.classList.toggle('open');
+    document.body.style.overflow = links.classList.contains('open') ? 'hidden' : '';
+  }
+  function closeMenu() {
+    const links = document.getElementById('navLinks');
+    const ham = document.getElementById('hamburger');
+    links.classList.remove('open');
+    ham.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Back to top & floating CTA
+  const backToTop = document.getElementById('backToTop');
+  const floatingCta = document.getElementById('floatingCta');
+  let ctaShown = false;
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    if (backToTop) backToTop.classList.toggle('visible', sy > 500);
+    if (floatingCta) {
+      if (sy > 600 && !ctaShown) {
+        floatingCta.classList.add('visible');
+        ctaShown = true;
+        setTimeout(() => { if(floatingCta) floatingCta.classList.remove('visible'); }, 6000);
+      }
+    }
+  });
+</script>
+
+<script>
+(function(){
+  function initCarousel(carousel, dotsEl){
+    if(!carousel || !dotsEl) return;
+
+    // Only enable dots/carousel behavior on mobile where we actually swipe
+    if(!window.matchMedia("(max-width:900px)").matches){
+      dotsEl.innerHTML = "";
+      return;
+    }
+
+    // Only if it can scroll horizontally
+    const canScrollX = carousel.scrollWidth > (carousel.clientWidth + 2);
+    if(!canScrollX){
+      dotsEl.innerHTML = "";
+      return;
+    }
+
+    const cards = Array.from(carousel.children).filter(n => n.nodeType === 1);
+    if(cards.length <= 1) return;
+
+    // build dots
+    dotsEl.innerHTML = "";
+    const dots = cards.map((_, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Slide " + (idx+1));
+      b.addEventListener("click", () => {
+        // keep vertical position stable
+        const top = window.scrollY;
+        cards[idx].scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"});
+        window.scrollTo({ top, behavior: "auto" });
+      });
+      dotsEl.appendChild(b);
+      return b;
+    });
+
+    // observer to set active dot
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const idx = cards.indexOf(e.target);
+          dots.forEach(d=>d.classList.remove("is-active"));
+          if(dots[idx]) dots[idx].classList.add("is-active");
+        }
+      });
+    }, { root: carousel, threshold: 0.6 });
+
+    cards.forEach(c=>obs.observe(c));
+    // set first active
+    dots[0].classList.add("is-active");
+  }
+
+  function boot(){
+    // Desktop: show full services grids (no "Vezi mai mult" behavior)
+    if(!window.matchMedia("(max-width:900px)").matches){
+      document.querySelectorAll(".services-grid.is-collapsed").forEach(g=>g.classList.remove("is-collapsed"));
+    }
+
+    document.querySelectorAll("[data-carousel]").forEach(carousel=>{
+
+      const id = carousel.getAttribute("data-carousel");
+      const dotsEl = document.querySelector('.carousel-dots[data-dots="'+id+'"]');
+      initCarousel(carousel, dotsEl);
+    });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
